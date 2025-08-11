@@ -1,0 +1,178 @@
+<div class="dashboard-container">
+    <!-- Header -->
+    <div class="dashboard-header">
+      <h1>Team Attendance Dashboard</h1>
+      <div class="header-actions">
+        <button mat-raised-button color="accent" (click)="exportAttendance()">
+          <mat-icon>file_download</mat-icon>
+          Export CSV
+        </button>
+      </div>
+    </div>
+
+    <!-- Summary Cards -->
+    <div class="summary-cards" *ngIf="attendanceSummary$ | async as summary">
+      <mat-card class="summary-card total">
+        <mat-card-content>
+          <div class="card-header">
+            <mat-icon>group</mat-icon>
+            <h3>Total Members</h3>
+          </div>
+          <div class="card-number">{{ summary.total }}</div>
+        </mat-card-content>
+      </mat-card>
+
+      <mat-card class="summary-card present">
+        <mat-card-content>
+          <div class="card-header">
+            <mat-icon>check_circle</mat-icon>
+            <h3>Present</h3>
+          </div>
+          <div class="card-number">{{ summary.present }}</div>
+        </mat-card-content>
+      </mat-card>
+
+      <mat-card class="summary-card wfh">
+        <mat-card-content>
+          <div class="card-header">
+            <mat-icon>home</mat-icon>
+            <h3>Work From Home</h3>
+          </div>
+          <div class="card-number">{{ summary.wfh }}</div>
+        </mat-card-content>
+      </mat-card>
+
+      <mat-card class="summary-card absent">
+        <mat-card-content>
+          <div class="card-header">
+            <mat-icon>cancel</mat-icon>
+            <h3>Absent/Leave</h3>
+          </div>
+          <div class="card-number">{{ summary.absent + summary.leave }}</div>
+        </mat-card-content>
+      </mat-card>
+    </div>
+
+    <!-- Filters -->
+    <mat-card class="filters-card">
+      <mat-card-content>
+        <div class="filters-row">
+          <mat-form-field appearance="outline">
+            <mat-label>Search by name</mat-label>
+            <input matInput [formControl]="searchControl" placeholder="Type member name...">
+            <mat-icon matSuffix>search</mat-icon>
+          </mat-form-field>
+
+          <mat-form-field appearance="outline">
+            <mat-label>Filter by Department</mat-label>
+            <mat-select [formControl]="departmentControl">
+              <mat-option value="">All Departments</mat-option>
+              <mat-option value="Engineering">Engineering</mat-option>
+              <mat-option value="QA">QA</mat-option>
+              <mat-option value="Support">Support</mat-option>
+            </mat-select>
+          </mat-form-field>
+
+          <mat-form-field appearance="outline">
+            <mat-label>Filter by Attendance</mat-label>
+            <mat-select [formControl]="attendanceControl">
+              <mat-option value="">All Status</mat-option>
+              <mat-option value="Present">Present</mat-option>
+              <mat-option value="Absent">Absent</mat-option>
+              <mat-option value="WFH">Work From Home</mat-option>
+              <mat-option value="Leave">Leave</mat-option>
+            </mat-select>
+          </mat-form-field>
+
+          <button mat-icon-button (click)="clearFilters()" matTooltip="Clear all filters">
+            <mat-icon>clear</mat-icon>
+          </button>
+        </div>
+      </mat-card-content>
+    </mat-card>
+
+    <!-- Team Members Table -->
+    <mat-card class="table-card">
+      <mat-card-content>
+        <div class="table-header">
+          <h2>Team Members ({{ (filteredMembers$ | async)?.length }})</h2>
+          <button mat-raised-button color="primary" (click)="addMember()">
+            <mat-icon>person_add</mat-icon>
+            Add Member
+          </button>
+        </div>
+
+        <div class="table-container">
+          <table mat-table [dataSource]="filteredMembers$ | async" class="team-table">
+            <!-- Name Column -->
+            <ng-container matColumnDef="name">
+              <th mat-header-cell *matHeaderCellDef>Name</th>
+              <td mat-cell *matCellDef="let member">
+                <div class="member-info">
+                  <strong>{{ member.name }}</strong>
+                  <small>{{ member.role }}</small>
+                </div>
+              </td>
+            </ng-container>
+
+            <!-- Department Column -->
+            <ng-container matColumnDef="department">
+              <th mat-header-cell *matHeaderCellDef>Department</th>
+              <td mat-cell *matCellDef="let member">
+                <mat-chip-set>
+                  <mat-chip [class]="'dept-' + member.department.toLowerCase()">
+                    {{ member.department }}
+                  </mat-chip>
+                </mat-chip-set>
+              </td>
+            </ng-container>
+
+            <!-- Today's Attendance Column -->
+            <ng-container matColumnDef="attendance">
+              <th mat-header-cell *matHeaderCellDef>Today's Attendance</th>
+              <td mat-cell *matCellDef="let member">
+                <mat-select 
+                  [value]="getTodayAttendance(member)" 
+                  (selectionChange)="updateAttendance(member.id, $event.value)"
+                  class="attendance-select">
+                  <mat-option value="Present">Present</mat-option>
+                  <mat-option value="Absent">Absent</mat-option>
+                  <mat-option value="WFH">Work From Home</mat-option>
+                  <mat-option value="Leave">Leave</mat-option>
+                </mat-select>
+              </td>
+            </ng-container>
+
+            <!-- Actions Column -->
+            <ng-container matColumnDef="actions">
+              <th mat-header-cell *matHeaderCellDef>Actions</th>
+              <td mat-cell *matCellDef="let member">
+                <button 
+                  mat-icon-button 
+                  (click)="viewMemberHistory(member.id)"
+                  matTooltip="View History">
+                  <mat-icon>history</mat-icon>
+                </button>
+                <button 
+                  mat-icon-button 
+                  (click)="editMember(member.id)"
+                  matTooltip="Edit Member">
+                  <mat-icon>edit</mat-icon>
+                </button>
+              </td>
+            </ng-container>
+
+            <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+            <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+          </table>
+        </div>
+
+        <!-- Empty State -->
+        <div class="empty-state" *ngIf="(filteredMembers$ | async)?.length === 0">
+          <mat-icon>person_outline</mat-icon>
+          <h3>No team members found</h3>
+          <p>Try adjusting your filters or add a new team member.</p>
+        </div>
+      </mat-card-content>
+    </mat-card>
+  </div>

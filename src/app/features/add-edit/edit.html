@@ -1,0 +1,244 @@
+<div class="edit-member-container">
+    <!-- Header -->
+    <div class="page-header">
+      <button mat-icon-button (click)="goBack()">
+        <mat-icon>arrow_back</mat-icon>
+      </button>
+      <h1>Edit Team Member</h1>
+      <div class="header-actions" *ngIf="currentMember">
+        <button 
+          mat-button 
+          color="warn" 
+          (click)="deleteMember()"
+          [disabled]="isSubmitting">
+          <mat-icon>delete</mat-icon>
+          Delete Member
+        </button>
+      </div>
+    </div>
+
+    <!-- Loading State -->
+    <div class="loading-state" *ngIf="isLoading">
+      <mat-card>
+        <mat-card-content>
+          <div class="loading-content">
+            <mat-spinner diameter="40"></mat-spinner>
+            <p>Loading member information...</p>
+          </div>
+        </mat-card-content>
+      </mat-card>
+    </div>
+
+    <!-- Error State -->
+    <div class="error-state" *ngIf="errorMessage && !isLoading">
+      <mat-card>
+        <mat-card-content>
+          <div class="error-content">
+            <mat-icon>error_outline</mat-icon>
+            <h3>Member Not Found</h3>
+            <p>{{ errorMessage }}</p>
+            <button mat-raised-button color="primary" (click)="goBack()">
+              Back to Dashboard
+            </button>
+          </div>
+        </mat-card-content>
+      </mat-card>
+    </div>
+
+    <!-- Form Card -->
+    <mat-card class="form-card" *ngIf="!isLoading && !errorMessage">
+      <mat-card-header>
+        <mat-card-title>Member Information</mat-card-title>
+        <mat-card-subtitle>Update the details for this team member</mat-card-subtitle>
+      </mat-card-header>
+
+      <mat-card-content>
+        <form [formGroup]="memberForm" (ngSubmit)="onSubmit()" class="member-form">
+          <!-- Member ID Display -->
+          <div class="member-id-display">
+            <mat-icon>badge</mat-icon>
+            <span>Member ID: #{{ currentMember.id }}</span>
+          </div>
+
+          <!-- Name Field -->
+          <mat-form-field appearance="outline" class="full-width">
+            <mat-label>Full Name</mat-label>
+            <input 
+              matInput 
+              formControlName="name" 
+              placeholder="Enter member's full name"
+              autocomplete="name">
+            <mat-icon matSuffix>person</mat-icon>
+            <mat-error *ngIf="memberForm.get('name')?.hasError('required')">
+              Name is required
+            </mat-error>
+            <mat-error *ngIf="memberForm.get('name')?.hasError('minlength')">
+              Name must be at least 2 characters long
+            </mat-error>
+          </mat-form-field>
+
+          <!-- Role Field -->
+          <mat-form-field appearance="outline" class="full-width">
+            <mat-label>Job Role</mat-label>
+            <input 
+              matInput 
+              formControlName="role" 
+              placeholder="e.g., Senior Developer, QA Engineer"
+              autocomplete="organization-title">
+            <mat-icon matSuffix>work</mat-icon>
+            <mat-error *ngIf="memberForm.get('role')?.hasError('required')">
+              Role is required
+            </mat-error>
+            <mat-error *ngIf="memberForm.get('role')?.hasError('minlength')">
+              Role must be at least 2 characters long
+            </mat-error>
+          </mat-form-field>
+
+          <!-- Department Field -->
+          <mat-form-field appearance="outline" class="full-width">
+            <mat-label>Department</mat-label>
+            <mat-select formControlName="department">
+              <mat-option value="">Select Department</mat-option>
+              <mat-option value="Engineering">
+                <mat-icon>code</mat-icon>
+                Engineering
+              </mat-option>
+              <mat-option value="QA">
+                <mat-icon>bug_report</mat-icon>
+                Quality Assurance
+              </mat-option>
+              <mat-option value="Support">
+                <mat-icon>support_agent</mat-icon>
+                Customer Support
+              </mat-option>
+            </mat-select>
+            <mat-icon matSuffix>business</mat-icon>
+            <mat-error *ngIf="memberForm.get('department')?.hasError('required')">
+              Department is required
+            </mat-error>
+          </mat-form-field>
+
+          <!-- Form Actions -->
+          <div class="form-actions">
+            <button 
+              mat-button 
+              type="button" 
+              (click)="onCancel()"
+              [disabled]="isSubmitting">
+              Cancel
+            </button>
+            
+            <button 
+              mat-button
+              type="button"
+              (click)="resetForm()"
+              [disabled]="isSubmitting || !memberForm.dirty">
+              Reset
+            </button>
+            
+            <button 
+              mat-raised-button 
+              color="primary" 
+              type="submit"
+              [disabled]="memberForm.invalid || isSubmitting || !memberForm.dirty">
+              <mat-icon *ngIf="isSubmitting">refresh</mat-icon>
+              {{ isSubmitting ? 'Updating...' : 'Update Member' }}
+            </button>
+          </div>
+        </form>
+      </mat-card-content>
+    </mat-card>
+
+    <!-- Changes Preview -->
+    <mat-card class="changes-card" *ngIf="memberForm.dirty && memberForm.valid && currentMember">
+      <mat-card-header>
+        <mat-card-title>Changes Preview</mat-card-title>
+        <mat-card-subtitle>Review the changes before saving</mat-card-subtitle>
+      </mat-card-header>
+      
+      <mat-card-content>
+        <div class="changes-comparison">
+          <!-- Before -->
+          <div class="comparison-section">
+            <h4>Current</h4>
+            <div class="member-preview">
+              <div class="preview-avatar">
+                <mat-icon>account_circle</mat-icon>
+              </div>
+              <div class="preview-details">
+                <h3>{{ currentMember.name }}</h3>
+                <p class="preview-role">{{ currentMember.role }}</p>
+                <mat-chip-set>
+                  <mat-chip [class]="'dept-' + currentMember.department.toLowerCase()">
+                    {{ currentMember.department }}
+                  </mat-chip>
+                </mat-chip-set>
+              </div>
+            </div>
+          </div>
+
+          <!-- Arrow -->
+          <div class="comparison-arrow">
+            <mat-icon>arrow_forward</mat-icon>
+          </div>
+
+          <!-- After -->
+          <div class="comparison-section">
+            <h4>Updated</h4>
+            <div class="member-preview">
+              <div class="preview-avatar">
+                <mat-icon>account_circle</mat-icon>
+              </div>
+              <div class="preview-details">
+                <h3>{{ memberForm.get('name').value }}</h3>
+                <p class="preview-role">{{ memberForm.get('role').value }}</p>
+                <mat-chip-set>
+                  <mat-chip [class]="'dept-' + memberForm.get('department').value?.toLowerCase()">
+                    {{ memberForm.get('department').value }}
+                  </mat-chip>
+                </mat-chip-set>
+              </div>
+            </div>
+          </div>
+        </div>
+      </mat-card-content>
+    </mat-card>
+
+    <!-- Attendance Summary -->
+    <mat-card class="attendance-summary-card" *ngIf="currentMember">
+      <mat-card-header>
+        <mat-card-title>Attendance Summary</mat-card-title>
+        <mat-card-subtitle>Recent attendance history for this member</mat-card-subtitle>
+      </mat-card-header>
+      
+      <mat-card-content>
+        <div class="attendance-stats">
+          <div class="stat-item">
+            <mat-icon class="present-icon">check_circle</mat-icon>
+            <span class="stat-label">Present Days</span>
+            <span class="stat-value">{{ getAttendanceStats().present }}</span>
+          </div>
+          <div class="stat-item">
+            <mat-icon class="wfh-icon">home</mat-icon>
+            <span class="stat-label">WFH Days</span>
+            <span class="stat-value">{{ getAttendanceStats().wfh }}</span>
+          </div>
+          <div class="stat-item">
+            <mat-icon class="absent-icon">cancel</mat-icon>
+            <span class="stat-label">Absent Days</span>
+            <span class="stat-value">{{ getAttendanceStats().absent }}</span>
+          </div>
+        </div>
+        
+        <div class="attendance-actions">
+          <button 
+            mat-button 
+            color="primary" 
+            (click)="viewMemberHistory()">
+            <mat-icon>history</mat-icon>
+            View Full History
+          </button>
+        </div>
+      </mat-card-content>
+    </mat-card>
+  </div>

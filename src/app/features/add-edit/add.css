@@ -1,0 +1,137 @@
+.add-member-container {
+    padding: 24px;
+    max-width: 800px;
+    margin: 0 auto;
+  }
+
+  .page-header {
+    display: flex;
+    align-items: center;
+    margin-bottom: 24px;
+    gap: 16px;
+  }
+
+  .page-header h1 {
+    margin: 0;
+    color: #333;
+  }
+
+  .form-card, .preview-card, .help-card {
+    margin-bottom: 24px;
+  }
+
+  .member-form {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding: 16px 0;
+  }
+
+  .full-width {
+    width: 100%;
+  }
+
+  .form-actions {
+    display: flex;
+    gap: 16px;
+    justify-content: flex-end;
+    margin-top: 24px;
+    padding-top: 16px;
+    border-top: 1px solid #e0e0e0;
+  }
+
+  .member-preview {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 16px;
+    background-color: #f5f5f5;
+    border-radius: 8px;
+  }
+
+  .preview-avatar mat-icon {
+    font-size: 48px;
+    width: 48px;
+    height: 48px;
+    color: #666;
+  }
+
+  .preview-details h3 {
+    margin: 0 0 4px 0;
+    color: #333;
+  }
+
+  .preview-role {
+    margin: 0 0 8px 0;
+    color: #666;
+    font-size: 14px;
+  }
+
+  .dept-engineering { background-color: #e3f2fd; color: #1976d2; }
+  .dept-qa { background-color: #f3e5f5; color: #7b1fa2; }
+  .dept-support { background-color: #e8f5e8; color: #388e3c; }
+
+  .help-content {
+    display: flex;
+    gap: 16px;
+  }
+
+  .help-content mat-icon {
+    color: #2196f3;
+    margin-top: 4px;
+  }
+
+  .help-content h4 {
+    margin: 0 0 8px 0;
+    color: #333;
+  }
+
+  .help-content ul {
+    margin: 0;
+    padding-left: 16px;
+  }
+
+  .help-content li {
+    margin-bottom: 4px;
+    color: #666;
+    font-size: 14px;
+  }
+
+  mat-icon[matSuffix] {
+    color: #666;
+  }
+
+  mat-option mat-icon {
+    margin-right: 8px;
+    vertical-align: middle;
+  }
+
+  @keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+  }
+
+  mat-icon[name='refresh'] {
+    animation: spin 1s linear infinite;
+  }
+
+  @media (max-width: 768px) {
+    .add-member-container {
+      padding: 16px;
+    }
+    
+    .form-actions {
+      flex-direction: column;
+    }
+    
+    .member-preview {
+      flex-direction: column;
+      text-align: center;
+    }
+    
+    .page-header {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 8px;
+    }
+  }

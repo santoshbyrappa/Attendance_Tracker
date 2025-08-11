@@ -1,0 +1,70 @@
+.member-history-container {
+    padding: 24px;
+    max-width: 800px;
+    margin: 0 auto;
+  }
+
+  .page-header {
+    display: flex;
+    align-items: center;
+    margin-bottom: 24px;
+    gap: 16px;
+  }
+
+  .member-info-card, .attendance-table-card {
+    margin-bottom: 24px;
+  }
+
+  .member-details {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+  }
+
+  .member-avatar mat-icon {
+    font-size: 64px;
+    width: 64px;
+    height: 64px;
+    color: #666;
+  }
+
+  .member-info h2 {
+    margin: 0 0 8px 0;
+    color: #333;
+  }
+
+  .member-role {
+    margin: 0 0 12px 0;
+    color: #666;
+  }
+
+  .dept-engineering { background-color: #e3f2fd; color: #1976d2; }
+  .dept-qa { background-color: #f3e5f5; color: #7b1fa2; }
+  .dept-support { background-color: #e8f5e8; color: #388e3c; }
+
+  .attendance-table {
+    width: 100%;
+  }
+
+  .date-info {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .date-info small {
+    color: #666;
+    font-size: 12px;
+  }
+
+  .status-present { color: #4caf50; }
+  .status-absent { color: #f44336; }
+  .status-wfh { color: #ff9800; }
+  .status-leave { color: #2196f3; }
+
+  @media (max-width: 768px) {
+    .member-details {
+      flex-direction: column;
+      text-align: center;
+    }
+  }

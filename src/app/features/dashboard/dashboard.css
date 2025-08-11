@@ -1,0 +1,139 @@
+.dashboard-container {
+    padding: 24px;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .dashboard-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 24px;
+  }
+
+  .dashboard-header h1 {
+    margin: 0;
+    color: #333;
+  }
+
+  .summary-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 16px;
+    margin-bottom: 24px;
+  }
+
+  .summary-card {
+    transition: transform 0.2s ease-in-out;
+  }
+
+  .summary-card:hover {
+    transform: translateY(-2px);
+  }
+
+  .summary-card .card-header {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 8px;
+  }
+
+  .summary-card .card-number {
+    font-size: 32px;
+    font-weight: bold;
+    text-align: center;
+  }
+
+  .summary-card.total { border-left: 4px solid #2196F3; }
+  .summary-card.present { border-left: 4px solid #4CAF50; }
+  .summary-card.wfh { border-left: 4px solid #FF9800; }
+  .summary-card.absent { border-left: 4px solid #F44336; }
+
+  .filters-card {
+    margin-bottom: 24px;
+  }
+
+  .filters-row {
+    display: flex;
+    gap: 16px;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+
+  .filters-row mat-form-field {
+    min-width: 200px;
+  }
+
+  .table-card {
+    min-height: 400px;
+  }
+
+  .table-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+  }
+
+  .table-container {
+    overflow-x: auto;
+  }
+
+  .team-table {
+    width: 100%;
+  }
+
+  .member-info {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .member-info small {
+    color: #666;
+    font-size: 12px;
+  }
+
+  .attendance-select {
+    min-width: 120px;
+  }
+
+  .dept-engineering { background-color: #e3f2fd; color: #1976d2; }
+  .dept-qa { background-color: #f3e5f5; color: #7b1fa2; }
+  .dept-support { background-color: #e8f5e8; color: #388e3c; }
+
+  .empty-state {
+    text-align: center;
+    padding: 48px;
+    color: #666;
+  }
+
+  .empty-state mat-icon {
+    font-size: 64px;
+    width: 64px;
+    height: 64px;
+    margin-bottom: 16px;
+  }
+
+  @media (max-width: 768px) {
+    .filters-row {
+      flex-direction: column;
+      align-items: stretch;
+    }
+    
+    .filters-row mat-form-field {
+      min-width: unset;
+    }
+    
+    .dashboard-header {
+      flex-direction: column;
+      gap: 16px;
+      align-items: stretch;
+    }
+    
+    .table-header {
+      flex-direction: column;
+      gap: 16px;
+      align-items: stretch;
+    }
+  }
